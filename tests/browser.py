@@ -1,0 +1,72 @@
+"""Run from the repository root. All network requests are intercepted."""
+import os, shutil
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    p = b.new_page()
+    p.set_default_timeout(6000)
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    sent = []
+
+    def route(r):
+        u = r.request.url
+        if u.startswith('https://local.test/'):
+            file = Path(u.removeprefix('https://local.test/') or 'index.html').resolve()
+            assert file.is_relative_to(Path.cwd())
+            if file.is_file():
+                return r.fulfill(path=file)
+            errors.append(u)
+        if u == 'https://usebasin.com/f/831cf9ec4fce':
+            sent.append(r.request.post_data_buffer)
+            return r.fulfill(status=500 if len(sent) == 1 else 200, headers={'Access-Control-Allow-Origin': '*'}, json={'success': True})
+        r.abort()
+    p.route('**/*', route)
+    p.goto('https://local.test/')
+    p.add_script_tag(path=os.environ['AXE_PATH'])
+    for w in (1440, 1024, 768, 390, 320):
+        p.set_viewport_size({'width': w, 'height': 900})
+        p.evaluate('document.fonts.ready')
+        assert w == p.evaluate('document.documentElement.scrollWidth')
+        assert p.locator('.review-card').count() == 3
+        if w in (1440, 390):
+            assert not p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])')
+    assert p.locator('a[href="tel:+12405135838"]').count() == 2
+    assert p.locator('a[href="mailto:rodsolutionsllc@gmail.com"]').count() == 1
+    assert p.evaluate('Array.from(document.links).every(a=>!a.hash||document.querySelector(a.hash))')
+    p.click('#menu')
+    p.keyboard.press('Escape')
+    assert not p.is_visible('nav')
+    p.click('#menu')
+    p.click('nav a[href="#services"]')
+    for n in [2, 3, 1]:
+        p.click('[aria-label="Next project"]')
+        assert p.inner_text('#count') == f'0{n}'
+        p.eval_on_selector('#slide', 'el=>el.decode()')
+    p.click('[aria-label="Previous project"]')
+    assert p.inner_text('#count') == '03'
+    for link in p.locator('.photo').all():
+        link.click()
+        p.eval_on_selector('dialog img', 'el=>el.decode()')
+        p.keyboard.press('ArrowRight')
+        p.keyboard.press('ArrowLeft')
+        assert p.get_attribute('dialog img', 'src') == link.evaluate('a=>a.href')
+        p.keyboard.press('Escape')
+    for article in p.locator('article').all():
+        article.locator('summary').click()
+        a = article.locator('a')
+        a.click()
+        assert p.input_value('select') == a.get_attribute('data-service')
+    p.click('[type=submit]')
+    assert not sent
+    p.fill('[name=Name]', 'Test Name')
+    p.fill('[name=Email]', 'test@example.com')
+    p.set_input_files('[type=file]', [{'name': 'one.pdf', 'mimeType': 'application/pdf', 'buffer': b'example'}, {'name': 'two.jpg', 'mimeType': 'image/jpeg', 'buffer': b'photo'}])
+    p.click('[type=submit]')
+    p.wait_for_selector('#failed')
+    p.click('[type=submit]')
+    p.wait_for_selector('#thanks')
+    assert len(sent) == 2 and all((all((x in body for x in [b'one.pdf', b'two.jpg', b'Test Name', b'test@example.com', b'General Contracting', b'Attachments[]'])) for body in sent))
+    assert not errors, errors
+    print('Passed controls, links, validation, multipart submission, error, retry, success')

@@ -1,28 +1,35 @@
-# Rod Solutions LLC Website
+# Rod Solutions LLC
 
-Official static website starter for Rod Solutions LLC.
+The site is static HTML, CSS and JavaScript. Serve this directory with
+`python -m http.server 8000` and visit http://localhost:8000. No build is required.
 
-## Included
-- Responsive one-page website
-- Rod Solutions branding
-- Real project photos
-- Services: Asbestos Abatement, Demolition, General Contracting
-- Project gallery
-- Before/after section
-- Estimate request form using the visitor's email app
-- Mobile navigation
+## Content
 
-## Files
-- `index.html`
-- `styles.css`
-- `script.js`
-- `assets/images/`
+Use the original images in assets/images as source material for the smaller WebP
+files. Gallery links marked with data-slide also supply the homepage slideshow.
+Keep the first slide, slide count and hero image in sync when editing the gallery.
+The font licenses are in assets/fonts.
 
-## Important next steps
-1. Upload the **contents of this folder** to the root of the GitHub repository.
-2. Connect the repository to Cloudflare Workers / static assets.
-3. Connect `rodsolutionsllc.com` after the preview version is approved.
-4. Replace the email-only form with a hosted form endpoint when ready.
-5. Add official phone number, license numbers, social links, and final service-area wording before launch.
+The contact details, three Google reviews, license identifiers and coverage figures
+come from the existing site. Confirm changes against company records. The testing
+section covers coordination only.
 
-No mold service is included in this version.
+## Estimate requests
+
+The form posts multipart data to the existing Basin endpoint. JavaScript requests
+a JSON response and preserves entries on failure. Native submission works without
+JavaScript. Keep the attachment field name and service values consistent with
+Basin and the service links.
+
+## Browser checks
+
+Install Python Playwright and Chromium, then run from the repository root.
+
+```sh
+npm install --prefix /tmp/rod-check axe-core
+AXE_PATH=/tmp/rod-check/node_modules/axe-core/axe.min.js python tests/browser.py
+```
+
+The test intercepts all browser requests, serves local files and simulates
+Basin failure and success. It cannot confirm delivery to the business inbox.
+Before release, verify delivery with a clearly labeled test on an approved host.
