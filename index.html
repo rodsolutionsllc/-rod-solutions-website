@@ -11,8 +11,14 @@
       content="Rod Solutions LLC provides asbestos abatement, testing coordination, selective demolition and general contracting in Maryland and Washington, DC. Request an estimate."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rod Solutions LLC | Asbestos Abatement &amp; Demolition" />
-    <meta property="og:description" content="See projects in Maryland and Washington, D.C. and request an estimate for your property." />
+    <meta
+      property="og:title"
+      content="Rod Solutions LLC | Asbestos Abatement &amp; Demolition"
+    />
+    <meta
+      property="og:description"
+      content="See projects in Maryland and Washington, D.C. and request an estimate for your property."
+    />
     <meta property="og:url" content="https://rodsolutionsllc.com/" />
     <link rel="canonical" href="https://rodsolutionsllc.com/" />
     <meta
@@ -153,9 +159,10 @@
                 >
                   <path d="M3 12h18m-7-7 7 7-7 7" />
                 </svg></button
+              ><button id="rotate" aria-label="Play featured projects">▶</button
               ><b id="count">01</b>
               <div class="track"></div>
-              03
+              <span id="total">05</span>
             </div>
             <span id="caption" aria-live="polite">Preparation in progress</span>
           </div>
@@ -341,7 +348,10 @@
       <section id="projects">
         <div class="wrap">
           <div class="tag">Project gallery</div>
-          <h2>Our work</h2>
+          <div class="row gallery-header">
+            <h2>Our work</h2>
+            <button hidden id="start-gallery">▶ &nbsp; View slideshow</button>
+          </div>
           <div class="gallery">
             <a
               class="photo"
@@ -367,13 +377,19 @@
                 src="assets/images/containment-room.webp"
                 alt="Plastic barriers protecting walls and windows"
               /><span>Room containment</span></a
-            ><a class="photo" href="assets/images/containment-hall.webp"
+            ><a
+              class="photo"
+              data-slide="Full containment setup"
+              href="assets/images/containment-hall.webp"
               ><img
                 loading="lazy"
                 src="assets/images/containment-hall.webp"
                 alt="Completed hallway containment with protective sheeting"
               /><span>Full containment setup</span></a
-            ><a class="photo" href="assets/images/containment-work.webp"
+            ><a
+              class="photo"
+              data-slide="Final result after removal"
+              href="assets/images/containment-work.webp"
               ><img
                 loading="lazy"
                 src="assets/images/containment-work.webp"
@@ -388,7 +404,10 @@
             >
           </div>
           <h3 id="kitchen">Kitchen vinyl flooring installation</h3>
-          <p>The existing asbestos floor tiles were encapsulated and left in place beneath the new vinyl flooring.</p>
+          <p>
+            The existing asbestos floor tiles were encapsulated and left in
+            place beneath the new vinyl flooring.
+          </p>
           <div class="pair">
             <a class="photo" href="assets/images/before-floor.webp"
               ><img
@@ -487,19 +506,37 @@
         <div>
           <details>
             <summary>Can I tell if my floor tiles contain asbestos?</summary>
-            <p>Appearance alone can’t confirm it. Leave the tiles undisturbed and ask a qualified asbestos professional about testing before starting work. If you already have a lab report, you can include it with your request.</p>
+            <p>
+              Appearance alone can’t confirm it. Leave the tiles undisturbed and
+              ask a qualified asbestos professional about testing before
+              starting work. If you already have a lab report, you can include
+              it with your request.
+            </p>
           </details>
           <details>
             <summary>Do asbestos floor tiles always need to come out?</summary>
-            <p>It depends on their condition, the work you plan and local requirements. In our <a href="#kitchen">kitchen project</a>, the tiles stayed encapsulated beneath new vinyl. A qualified professional can assess which options fit your property.</p>
+            <p>
+              It depends on their condition, the work you plan and local
+              requirements. In our <a href="#kitchen">kitchen project</a>, the
+              tiles stayed encapsulated beneath new vinyl. A qualified
+              professional can assess which options fit your property.
+            </p>
           </details>
           <details>
             <summary>What should I send for an estimate?</summary>
-            <p>Include your city or ZIP code, the rooms involved, approximate square footage and your preferred timeline. Existing photos and reports are helpful. Don’t disturb materials to take a picture.</p>
+            <p>
+              Include your city or ZIP code, the rooms involved, approximate
+              square footage and your preferred timeline. Existing photos and
+              reports are helpful. Don’t disturb materials to take a picture.
+            </p>
           </details>
           <details>
             <summary>Can you help with repairs after demolition?</summary>
-            <p>Yes. Tell us what you want removed, what needs to stay and how you want the finished space to look. We can include repairs, new flooring and finishes in the scope.</p>
+            <p>
+              Yes. Tell us what you want removed, what needs to stay and how you
+              want the finished space to look. We can include repairs, new
+              flooring and finishes in the scope.
+            </p>
           </details>
         </div>
       </section>
@@ -567,10 +604,11 @@
                   multiple
               /></label>
               <p class="form-note full">
-                Fields marked * are required. Attachments are optional (JPG, PNG or PDF).
-                Basin processes your contact details, project information and any files
-                you send so Rod Solutions can review your request and respond.
-                Please remove sensitive information from documents before uploading.
+                Fields marked * are required. Attachments are optional (JPG, PNG
+                or PDF). Basin processes your contact details, project
+                information and any files you send so Rod Solutions can review
+                your request and respond. Please remove sensitive information
+                from documents before uploading.
               </p>
               <button class="btn full" type="submit">
                 Send Estimate Request
@@ -580,10 +618,13 @@
               Thank you. Your estimate request was sent.
             </div>
             <div id="failed" role="alert" hidden tabindex="-1">
-              We couldn’t confirm delivery. Your entries are still here.
-              Try again, <a href="tel:+12405135838">call (240) 513-5838</a>
-              or <a href="mailto:rodsolutionsllc@gmail.com?subject=Estimate%20request">email us directly</a>.
-              If you email, include your project details and attach any files separately.
+              We couldn’t confirm delivery. Your entries are still here. Try
+              again, <a href="tel:+12405135838">call (240) 513-5838</a> or
+              <a
+                href="mailto:rodsolutionsllc@gmail.com?subject=Estimate%20request"
+                >email us directly</a
+              >. If you email, include your project details and attach any files
+              separately.
             </div>
           </div>
         </div>
@@ -602,7 +643,11 @@
       </div>
     </footer>
     <dialog aria-label="Project photo">
-      <button aria-label="Close photo">Close ×</button><img alt="" />
+      <div class="row">
+        <button id="play-gallery">Play</button
+        ><button id="close-gallery" aria-label="Close photo">Close ×</button>
+      </div>
+      <img alt="" />
       <div class="row">
         <button aria-label="Previous photo">←</button
         ><span aria-live="polite"></span

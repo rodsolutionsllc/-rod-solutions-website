@@ -23,45 +23,155 @@ document.querySelectorAll("[data-service]").forEach(
 );
 
 const photos = Array.from(document.querySelectorAll(".photo"));
-const slides = Array.from(document.querySelectorAll("[data-slide]"));
-let current = 0;
-function moveSlide(step) {
-  current = (current + step + slides.length) % slides.length;
-  const photo = slides[current];
-  select("#slide").src = photo.href;
-  select("#slide").alt = photo.querySelector("img").alt;
-  select("#caption").textContent = photo.dataset.slide;
-  select("#count").textContent = String(current + 1).padStart(2, "0");
-  select(".track").style.setProperty("--offset", current * 100 + "%");
-}
-select(".controls button:first-child").onclick = () => moveSlide(-1);
-select(".controls button:nth-child(2)").onclick = () => moveSlide(1);
+const slides = photos.filter((photo) => photo.hasAttribute("data-slide"));
+const hero = select(".hero");
 const dialog = select("dialog");
-let active = 0;
-function showPhoto(index) {
-  active = (index + photos.length) % photos.length;
-  const link = photos[active];
-  const img = select("dialog img");
-  img.src = link.href;
-  img.alt = link.querySelector("img").alt;
-  select("dialog span").textContent = link.textContent.trim();
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const number = (n) => String(n).padStart(2, "0");
+select("#total").textContent = number(slides.length);
+select(".track").style.setProperty("--slides", slides.length);
+
+function carousel(root, links, image, caption, toggle, label, initialPlay) {
+  let index = 0,
+    timer,
+    visible = false,
+    playing = initialPlay;
+  function schedule() {
+    clearTimeout(timer);
+    const running =
+      playing &&
+      visible &&
+      !document.hidden &&
+      (root === dialog ? dialog.open : !dialog.open);
+    if (running) timer = setTimeout(() => show(index + 1), 6500);
+    caption.setAttribute("aria-live", running ? "off" : "polite");
+    const action = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", action + " " + label);
+    toggle.textContent = root === hero ? (playing ? "Ⅱ" : "▶") : action;
+  }
+  function show(next) {
+    index = (next + links.length) % links.length;
+    const link = links[index];
+    image.alt = link.querySelector("img").alt;
+    image.src = link.href;
+    if (!reduced.matches && image.animate) {
+      image.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 450 });
+    }
+    if (root === hero) {
+      select("#count").textContent = number(index + 1);
+      select(".track").style.setProperty("--offset", index * 100 + "%");
+      caption.textContent = link.dataset.slide;
+    } else {
+      caption.textContent =
+        index + 1 + " / " + links.length + " · " + link.textContent.trim();
+    }
+    schedule();
+  }
+  function pause() {
+    playing = false;
+    schedule();
+  }
+  function step(direction) {
+    pause();
+    show(index + direction);
+  }
+  toggle.onclick = () => {
+    playing = !playing;
+    schedule();
+  };
+  root.querySelector('[aria-label^="Previous"]').onclick = () => step(-1);
+  root.querySelector('[aria-label^="Next"]').onclick = () => step(1);
+  root.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  root.addEventListener("focusin", (event) => {
+    if (event.target !== toggle && event.target.matches(":focus-visible"))
+      pause();
+  });
+  let start;
+  const swipeArea = root === hero ? hero : image;
+  swipeArea.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  swipeArea.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start) return;
+      const end = e.changedTouches[0],
+        dx = end.clientX - start.clientX;
+      if (
+        Math.abs(dx) > 50 &&
+        Math.abs(dx) > 1.5 * Math.abs(end.clientY - start.clientY)
+      )
+        step(dx < 0 ? 1 : -1);
+      start = null;
+    },
+    { passive: true },
+  );
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(root);
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) pause();
+  });
+  schedule();
+  return { show, pause, schedule };
+}
+
+const featured = carousel(
+  hero,
+  slides,
+  select("#slide"),
+  select("#caption"),
+  select("#rotate"),
+  "featured projects",
+  !reduced.matches,
+);
+const gallery = carousel(
+  dialog,
+  photos,
+  select("dialog img"),
+  select("dialog span"),
+  select("#play-gallery"),
+  "gallery slideshow",
+  false,
+);
+function openGallery(index) {
+  dialog.showModal();
+  featured.schedule();
+  gallery.show(index);
 }
 photos.forEach(
   (link, index) =>
     (link.onclick = (event) => {
-      if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
+      if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey)
+        return;
       event.preventDefault();
-      showPhoto(index);
-      dialog.showModal();
+      openGallery(index);
     }),
 );
-select("dialog>button").onclick = () => dialog.close();
-select("dialog div button:first-child").onclick = () => showPhoto(active - 1);
-select("dialog div button:last-child").onclick = () => showPhoto(active + 1);
-dialog.onkeydown = (event) => {
-  if (event.key === "ArrowLeft") showPhoto(active - 1);
-  if (event.key === "ArrowRight") showPhoto(active + 1);
+select("#close-gallery").onclick = () => dialog.close();
+dialog.onclose = () => {
+  gallery.pause();
+  featured.schedule();
 };
+if (dialog.showModal) {
+  const launch = select("#start-gallery");
+  launch.hidden = false;
+  launch.onclick = () => {
+    openGallery(0);
+    if (!reduced.matches) select("#play-gallery").click();
+  };
+}
 
 // Keep native multipart submission as the fallback when JavaScript is unavailable.
 const form = select(".estimate-form");

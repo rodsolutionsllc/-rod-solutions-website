@@ -7,7 +7,7 @@ The site is static HTML, CSS and JavaScript. Serve this directory with
 
 Use the original images in assets/images as source material for the smaller WebP
 files. Gallery links marked with data-slide also supply the homepage slideshow.
-Keep the first slide, slide count and hero image in sync when editing the gallery.
+Keep the first slide and hero image in sync. The slide count updates automatically.
 The font licenses are in assets/fonts.
 
 The contact details, three Google reviews, license identifiers and coverage figures

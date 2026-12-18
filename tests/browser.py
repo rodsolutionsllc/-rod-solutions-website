@@ -43,12 +43,37 @@ with sync_playwright() as pw:
     assert not p.is_visible('nav')
     p.click('#menu')
     p.click('nav a[href="#services"]')
-    for n in [2, 3, 1]:
+    p.click('#start-gallery')
+    p.wait_for_selector('dialog span:text-matches("^2 /")',timeout=9000)
+    p.click('#play-gallery')
+    p.keyboard.press('Escape')
+    p.emulate_media(reduced_motion='reduce')
+    p.reload()
+    assert p.get_attribute('#rotate','aria-label').startswith('Play')
+    p.click('#rotate')
+    p.wait_for_selector('#count:text("02")',timeout=9000)
+    p.click('#rotate')
+    for n in [3,4,5,1]:
         p.click('[aria-label="Next project"]')
         assert p.inner_text('#count') == f'0{n}'
         p.eval_on_selector('#slide', 'el=>el.decode()')
     p.click('[aria-label="Previous project"]')
-    assert p.inner_text('#count') == '03'
+    assert p.inner_text('#count') == '05'
+    def swipe_left(selector):
+        p.eval_on_selector(selector, """el=>{
+          for(const [type,x] of [['touchstart',240],['touchend',40]]){
+            const touch=new Touch({identifier:1,target:el,clientX:x,clientY:120});
+            el.dispatchEvent(new TouchEvent(type,{touches:type==='touchstart'?[touch]:[],changedTouches:[touch],bubbles:true}));
+          }
+        }""")
+    swipe_left('.hero')
+    assert p.inner_text('#count') == '01'
+    assert p.inner_text('#caption').lower() == 'preparation in progress'
+    p.click('#start-gallery')
+    assert p.inner_text('#play-gallery') == 'Play'
+    swipe_left('dialog img')
+    assert p.inner_text('dialog span').startswith('2 /')
+    p.keyboard.press('Escape')
     for link in p.locator('.photo').all():
         link.click()
         p.eval_on_selector('dialog img', 'el=>el.decode()')

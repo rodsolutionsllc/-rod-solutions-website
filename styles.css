@@ -271,7 +271,7 @@ button:hover {
   display: block;
   height: 100%;
   background: var(--yellow);
-  width: 33.333%;
+  width: calc(100% / var(--slides, 5));
   transform: translateX(var(--offset, 0%));
 }
 #caption {
@@ -396,8 +396,9 @@ dialog img {
   object-fit: contain;
   margin: 10px 0;
 }
-dialog > button {
-  margin-left: auto;
+dialog button,
+#start-gallery {
+  padding-inline: 14px;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -686,10 +687,62 @@ button:disabled {
   padding: 18px 0;
   font-size: 18px;
 }
-#faq a, #failed a {
+#faq a,
+#failed a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 #failed a {
   color: var(--yellow);
+}
+
+.hero,
+dialog img {
+  touch-action: pan-y pinch-zoom;
+}
+#rotate {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+#start-gallery {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  border-radius: 4px;
+  display: block;
+  font-weight: 700;
+}
+#start-gallery:hover {
+  color: var(--ink);
+  background: var(--yellow);
+}
+.gallery-header {
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+  gap: 12px;
+}
+.gallery-header h2 {
+  margin: 14px 0;
+}
+dialog span {
+  text-align: center;
+  padding: 0 8px;
+}
+@media (max-width: 600px) {
+  .controls.row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  #caption {
+    max-width: 100%;
+    text-align: left;
+    min-height: 18px;
+  }
+  #caption:before {
+    display: block;
+  }
+  #start-gallery {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
 }
