@@ -32,9 +32,12 @@ with sync_playwright() as pw:
         assert p.locator('.review-card').count() == 3
         if w in (1440, 390):
             assert not p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])')
-    assert p.locator('a[href="tel:+12405135838"]').count() == 2
+    assert p.locator('a[href="tel:+12405135838"]').count() == 3
     assert p.locator('a[href="mailto:rodsolutionsllc@gmail.com"]').count() == 1
     assert p.evaluate('Array.from(document.links).every(a=>!a.hash||document.querySelector(a.hash))')
+    for item in p.locator('#faq details').all():
+        item.locator('summary').click()
+        assert item.locator('p').is_visible()
     p.click('#menu')
     p.keyboard.press('Escape')
     assert not p.is_visible('nav')
@@ -65,6 +68,8 @@ with sync_playwright() as pw:
     p.set_input_files('[type=file]', [{'name': 'one.pdf', 'mimeType': 'application/pdf', 'buffer': b'example'}, {'name': 'two.jpg', 'mimeType': 'image/jpeg', 'buffer': b'photo'}])
     p.click('[type=submit]')
     p.wait_for_selector('#failed')
+    assert p.locator('#failed a[href^="mailto:rodsolutionsllc@gmail.com"]').is_visible()
+    assert p.locator('#failed a[href="tel:+12405135838"]').is_visible()
     p.click('[type=submit]')
     p.wait_for_selector('#thanks')
     assert len(sent) == 2 and all((all((x in body for x in [b'one.pdf', b'two.jpg', b'Test Name', b'test@example.com', b'General Contracting', b'Attachments[]'])) for body in sent))

@@ -678,3 +678,18 @@ button:disabled {
 #projects p {
   color: #f1f2f3;
 }
+
+#faq details {
+  border-bottom: 1px solid #c5c8c9;
+}
+#faq summary {
+  padding: 18px 0;
+  font-size: 18px;
+}
+#faq a, #failed a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#failed a {
+  color: var(--yellow);
+}
