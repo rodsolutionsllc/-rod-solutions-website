@@ -31,6 +31,37 @@ const number = (n) => String(n).padStart(2, "0");
 select("#total").textContent = number(slides.length);
 select(".track").style.setProperty("--slides", slides.length);
 
+// Keep the previous photo visible until the next one has decoded.
+const backdrop = select(".project-backdrop");
+const backgroundToggle = select("#background-toggle");
+let pendingPhoto;
+async function changeBackground(url) {
+  const next = new Image();
+  next.alt = "";
+  next.src = url;
+  pendingPhoto = next;
+  try {
+    await next.decode();
+  } catch {
+    return;
+  }
+  if (pendingPhoto !== next) return;
+  const previous = backdrop.lastElementChild;
+  backdrop.append(next);
+  if (!reduced.matches && next.animate) {
+    const fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 1100,
+      easing: "ease-in-out",
+    });
+    await fade.finished.catch(() => {});
+  }
+  previous.remove();
+}
+
+new IntersectionObserver(([entry]) => {
+  backgroundToggle.hidden = entry.boundingClientRect.bottom > 0;
+}).observe(hero);
+
 function carousel(root, links, image, caption, toggle, label, initialPlay) {
   let index = 0,
     timer,
@@ -46,6 +77,14 @@ function carousel(root, links, image, caption, toggle, label, initialPlay) {
     if (running) timer = setTimeout(() => show(index + 1), 6500);
     caption.setAttribute("aria-live", running ? "off" : "polite");
     const action = playing ? "Pause" : "Play";
+    if (root === hero) {
+      backgroundToggle.textContent = playing ? "Ⅱ" : "▶";
+      backgroundToggle.setAttribute(
+        "aria-label",
+        action + " background photos",
+      );
+      backgroundToggle.title = action + " background photos";
+    }
     toggle.setAttribute("aria-label", action + " " + label);
     toggle.textContent = root === hero ? (playing ? "Ⅱ" : "▶") : action;
   }
@@ -58,6 +97,7 @@ function carousel(root, links, image, caption, toggle, label, initialPlay) {
       image.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 450 });
     }
     if (root === hero) {
+      changeBackground(link.href);
       select("#count").textContent = number(index + 1);
       select(".track").style.setProperty("--offset", index * 100 + "%");
       caption.textContent = link.dataset.slide;
@@ -118,7 +158,7 @@ function carousel(root, links, image, caption, toggle, label, initialPlay) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
-  }).observe(root);
+  }).observe(root === hero ? backdrop : root);
   document.addEventListener("visibilitychange", schedule);
   reduced.addEventListener("change", () => {
     if (reduced.matches) pause();
@@ -136,6 +176,7 @@ const featured = carousel(
   "featured projects",
   !reduced.matches,
 );
+backgroundToggle.onclick = () => select("#rotate").click();
 const gallery = carousel(
   dialog,
   photos,
