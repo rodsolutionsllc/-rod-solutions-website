@@ -30,6 +30,14 @@ with sync_playwright() as pw:
         p.evaluate('document.fonts.ready')
         assert w == p.evaluate('document.documentElement.scrollWidth')
         assert p.locator('.review-card').count() == 3
+        assert p.locator('.review-actions a').count() == 2
+        for link, url in zip(p.locator('.review-actions a').all(), [
+            'https://g.page/r/CVUD9eb32dvbEAE',
+            'https://g.page/r/CVUD9eb32dvbEBU/review'
+        ]):
+            assert link.is_visible() and link.get_attribute('href') == url
+            assert link.get_attribute('target') == '_blank'
+            assert link.bounding_box()['height'] >= 44
         if w in (1440, 390):
             assert not p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])')
     assert p.locator('a[href="tel:+12405135838"]').count() == 3

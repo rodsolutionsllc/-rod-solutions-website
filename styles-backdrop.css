@@ -831,3 +831,19 @@ main {
     visibility: hidden;
   }
 }
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+.review-actions .outline:not(:hover) {
+  background: var(--ink);
+}
+@media (max-width: 680px) {
+  .review-actions .btn {
+    width: 100%;
+    font-size: 15px;
+  }
+}
