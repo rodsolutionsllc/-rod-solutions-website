@@ -13,7 +13,10 @@ with sync_playwright() as pw:
     def route(r):
         u = r.request.url
         if u.startswith('https://local.test/'):
-            file = Path(u.removeprefix('https://local.test/') or 'index.html').resolve()
+            path = u.removeprefix('https://local.test/').split('?')[0]
+            file = Path(path or 'index.html').resolve()
+            if file.is_dir():
+                file = file / 'index.html'
             assert file.is_relative_to(Path.cwd())
             if file.is_file():
                 return r.fulfill(path=file)
@@ -23,6 +26,20 @@ with sync_playwright() as pw:
             return r.fulfill(status=500 if len(sent) == 1 else 200, headers={'Access-Control-Allow-Origin': '*'}, json={'success': True})
         r.abort()
     p.route('**/*', route)
+    for slug, service in [
+        ('asbestos-abatement', 'Asbestos Abatement'),
+        ('demolition', 'Demolition'),
+        ('asbestos-testing', 'Asbestos Testing'),
+        ('general-contracting', 'General Contracting'),
+    ]:
+        p.goto(f'https://local.test/services/{slug}/')
+        for width in (320, 1440):
+            p.set_viewport_size({'width': width, 'height': 850})
+            p.evaluate('document.fonts.ready')
+            assert p.evaluate('document.documentElement.scrollWidth') == width
+        p.click('a.btn')
+        p.wait_for_selector('#contact')
+        assert p.input_value('select') == service
     p.goto('https://local.test/')
     p.add_script_tag(path=os.environ['AXE_PATH'])
     for w in (1440, 1024, 768, 390, 320):
@@ -101,7 +118,7 @@ with sync_playwright() as pw:
         p.keyboard.press('Escape')
     for article in p.locator('article').all():
         article.locator('summary').click()
-        a = article.locator('a')
+        a = article.locator('a[data-service]')
         a.click()
         assert p.input_value('select') == a.get_attribute('data-service')
     p.click('[type=submit]')

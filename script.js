@@ -248,3 +248,13 @@ form.addEventListener("submit", async (event) => {
     submitButton.textContent = label;
   }
 });
+
+// Match a service page to an existing form option without accepting arbitrary values.
+const requestedService = new URLSearchParams(location.search).get("service");
+if (requestedService) {
+  const options = select("[name=Service]");
+  const match = Array.from(options.options).find(
+    (option) => option.value.toLowerCase().replaceAll(" ", "-") === requestedService,
+  );
+  if (match && options.selectedIndex === 0) options.value = match.value;
+}
