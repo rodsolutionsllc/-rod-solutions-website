@@ -258,3 +258,60 @@ if (requestedService) {
   );
   if (match && options.selectedIndex === 0) options.value = match.value;
 }
+
+function setupReviews() {
+  const section = document.querySelector("#reviews");
+  const grid = section.querySelector(".reviews-grid");
+  const cards = [...grid.children];
+  if (cards.length < 2) return;
+  const play = section.querySelector("#review-play");
+  const position = section.querySelector("#review-position");
+  let index = 0, timer, start;
+  let playing = !reduced.matches, visible = false, hovered = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    play.textContent = playing ? "Pause" : "Play";
+    position.setAttribute("aria-live", playing ? "off" : "polite");
+    if (playing && visible && !hovered && !document.hidden)
+      timer = setTimeout(() => show(1), 11000);
+  }
+  function show(step, manual = false) {
+    if (manual) playing = false;
+    index = (index + step + cards.length) % cards.length;
+    schedule();
+    cards.forEach((card, i) => card.setAttribute("aria-hidden", String(i !== index)));
+    position.textContent = (index + 1) + " / " + cards.length;
+  }
+  function pause() { playing = false; schedule(); }
+  section.querySelector("#review-prev").onclick = () => show(-1, true);
+  section.querySelector("#review-next").onclick = () => show(1, true);
+  play.onclick = () => { playing = !playing; schedule(); };
+  section.addEventListener("focusin", e => {
+    if (e.target !== play || e.target.matches(":focus-visible")) pause();
+  });
+  grid.onmouseenter = () => { hovered = true; schedule(); };
+  grid.onmouseleave = () => { hovered = false; schedule(); };
+  grid.addEventListener("touchstart", e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+    pause();
+  }, { passive: true });
+  grid.addEventListener("touchend", e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(40, Math.abs(end.clientY - start.clientY)))
+      show(dx < 0 ? 1 : -1, true);
+    start = null;
+  });
+  reduced.addEventListener("change", pause);
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(grid);
+  grid.classList.add("rotating");
+  section.querySelector(".review-controls").hidden = false;
+  show(0);
+}
+setupReviews();

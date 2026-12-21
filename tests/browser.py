@@ -80,6 +80,18 @@ with sync_playwright() as pw:
     assert p.locator('a[href="tel:+12405135838"]').count() == 3
     assert p.locator('a[href="mailto:rodsolutionsllc@gmail.com"]').count() == 1
     assert p.evaluate('Array.from(document.links).every(a=>!a.hash||document.querySelector(a.hash))')
+    p.locator('#review-next').click()
+    assert p.inner_text('#review-position') == '2 / 3'
+    assert p.inner_text('#review-play') == 'Play'
+    p.click('#review-prev')
+    p.click('#review-prev')
+    assert 'Jennifer P' in p.inner_text('.review-card[aria-hidden=false]')
+    p.mouse.move(0, 0)
+    p.locator('#review-play').press('Enter')
+    p.wait_for_function("document.querySelector('#review-position').textContent === '1 / 3'", timeout=15000)
+    p.emulate_media(reduced_motion='reduce')
+    p.wait_for_selector('#review-play:text("Play")')
+    p.emulate_media(reduced_motion='no-preference')
     for item in p.locator('#faq details').all():
         item.locator('summary').click()
         assert item.locator('p').is_visible()

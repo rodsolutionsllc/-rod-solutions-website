@@ -443,39 +443,45 @@
           </div>
         </div>
       </section>
-      <section class="wrap" id="reviews">
+      <section class="wrap" id="reviews" aria-labelledby="review-title">
         <div class="tag">Google reviews</div>
-        <h2>What our customers say</h2>
+        <h2 id="review-title">What our customers say</h2>
+        <div class="review-controls" hidden>
+          <button type="button" id="review-play">Pause</button>
+          <button type="button" id="review-prev" aria-label="Previous review">←</button>
+          <span id="review-position"></span>
+          <button type="button" id="review-next" aria-label="Next review">→</button>
+        </div>
         <div class="reviews-grid">
           <div class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
             <p>
               “We used Carlos from Rod Solutions for all of the asbestos in our
               home. The whole process from initial visit, testing, demo and
               removal was easy, efficient and stress free.”
             </p>
-            <span>Jared Lucas · Google Review</span>
+            <span><b aria-hidden="true">JL</b>Jared Lucas · Google Review</span>
           </div>
           <div class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
             <p>
               “ROD Solutions was amazing to work with. They answered my initial
               email extremely quickly and sent text updates throughout the day
               so I could see the progress. They even set up the post abatement
               testing for us.”
             </p>
-            <span>Jade Feltner · Google Review</span>
+            <span><b aria-hidden="true">JF</b>Jade Feltner · Google Review</span>
           </div>
 
           <div class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
             <p>
               “Rod Solutions removed asbestos floor tile from my basement and
               the experience I had with them was flawless! They were methodical
               and careful — which is exactly what you would want for this type
               of work. I would recommend this company to a friend.”
             </p>
-            <span>Jennifer P · Google Review</span>
+            <span><b aria-hidden="true">JP</b>Jennifer P · Google Review</span>
           </div>
         </div>
         <div class="review-actions">
