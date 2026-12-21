@@ -26,6 +26,16 @@ with sync_playwright() as pw:
             return r.fulfill(status=500 if len(sent) == 1 else 200, headers={'Access-Control-Allow-Origin': '*'}, json={'success': True})
         r.abort()
     p.route('**/*', route)
+    for area in ('service-areas', 'service-areas/baltimore'):
+        p.goto(f'https://local.test/{area}/')
+        p.add_script_tag(path=os.environ['AXE_PATH'])
+        for width in (320, 390, 1440):
+            p.set_viewport_size({'width': width, 'height': 850})
+            assert p.evaluate('document.documentElement.scrollWidth') == width
+            issues = p.evaluate('async () => (await axe.run()).violations.map(v => v.id)')
+            assert not issues, issues
+        p.click('section.split a[href="/?service=asbestos-abatement#contact"]')
+        assert p.input_value('select[name="Service"]') == 'Asbestos Abatement'
     for slug, service in [
         ('asbestos-abatement', 'Asbestos Abatement'),
         ('demolition', 'Demolition'),
