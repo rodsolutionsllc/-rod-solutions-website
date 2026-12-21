@@ -33,13 +33,23 @@ with sync_playwright() as pw:
         ('general-contracting', 'General Contracting'),
     ]:
         p.goto(f'https://local.test/services/{slug}/')
+        p.add_script_tag(path=os.environ['AXE_PATH'])
+        assert p.locator('header a[href="tel:+12405135838"]').is_visible()
+        assert p.locator('img.service-image').evaluate('img => img.naturalWidth > 0')
         for width in (320, 1440):
             p.set_viewport_size({'width': width, 'height': 850})
             p.evaluate('document.fonts.ready')
             assert p.evaluate('document.documentElement.scrollWidth') == width
-        p.click('a.btn')
-        p.wait_for_selector('#contact')
-        assert p.input_value('select') == service
+            violations = p.evaluate('async () => (await axe.run()).violations.map(v => v.id)')
+            assert not violations, (slug, width, violations)
+        for selector in ('a.btn', 'footer a[href$="#contact"]'):
+            if selector.startswith('footer'):
+                p.goto(f'https://local.test/services/{slug}/')
+            p.click(selector)
+            p.wait_for_selector('#contact')
+            assert p.url == f'https://local.test/?service={slug}#contact'
+            assert p.input_value('select[name="Service"]') == service
+            assert not sent
     p.goto('https://local.test/')
     p.add_script_tag(path=os.environ['AXE_PATH'])
     for w in (1440, 1024, 768, 390, 320):
