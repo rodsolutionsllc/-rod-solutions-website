@@ -69,6 +69,12 @@ with sync_playwright() as pw:
         assert w == p.evaluate('document.documentElement.scrollWidth')
         assert p.locator('header .header-cta').is_visible() == (w > 1150)
         assert p.locator('.review-card').count() == 3
+        shown = p.locator('.review-card:visible')
+        assert shown.count() == (3 if w >= 960 else 1)
+        if w >= 960:
+            boxes = [card.bounding_box() for card in shown.all()]
+            assert len({b['x'] for b in boxes}) == 3
+            assert len({b['y'] for b in boxes}) == 1
         assert p.locator('.review-actions a').count() == 2
         for link, url in zip(p.locator('.review-actions a').all(), [
             'https://g.page/r/CVUD9eb32dvbEAE',

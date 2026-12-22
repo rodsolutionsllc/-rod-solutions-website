@@ -266,6 +266,7 @@ function setupReviews() {
   if (cards.length < 2) return;
   const play = section.querySelector("#review-play");
   const position = section.querySelector("#review-position");
+  const desktop = matchMedia("(min-width: 960px)");
   let index = 0, timer, start;
   let playing = !reduced.matches, visible = false, hovered = false;
 
@@ -280,7 +281,21 @@ function setupReviews() {
     if (manual) playing = false;
     index = (index + step + cards.length) % cards.length;
     schedule();
-    cards.forEach((card, i) => card.setAttribute("aria-hidden", String(i !== index)));
+    const columns = desktop.matches ? Math.min(3, cards.length) : 1;
+    grid.style.setProperty("--columns", columns);
+    cards.forEach((card, i) => {
+      const slot = (i - index + cards.length) % cards.length;
+      card.setAttribute("aria-hidden", String(slot >= columns));
+      card.style.gridColumn = String(slot % columns + 1);
+      if (!step || reduced.matches || slot >= columns) return;
+      // Wrap without cloning the customer quote or its attribution.
+      const entering = slot === (step > 0 ? columns - 1 : 0);
+      const offset = entering ? "18%" : "calc(100% + 20px)";
+      card.animate([
+        { transform: "translateX(" + (step > 0 ? "" : "-") + offset + ")", opacity: entering ? 0 : 1 },
+        { transform: "translateX(0)", opacity: 1 },
+      ], { duration: 430, easing: "ease-out" });
+    });
     position.textContent = (index + 1) + " / " + cards.length;
   }
   function pause() { playing = false; schedule(); }
@@ -312,6 +327,7 @@ function setupReviews() {
       schedule();
     }
   });
+  desktop.addEventListener("change", () => show(0));
   reduced.addEventListener("change", pause);
   document.addEventListener("visibilitychange", schedule);
   new IntersectionObserver(([entry]) => {
