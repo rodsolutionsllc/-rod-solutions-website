@@ -340,7 +340,7 @@ function setupReviews() {
 }
 setupReviews();
 
-// Keep the mobile shortcut clear of the hero and estimate form.
+// Keep the contact shortcuts clear of the estimate form.
 const shortcuts = select(".quick-contact");
 const visibleSections = new Set();
 const shortcutObserver = new IntersectionObserver((entries) => {
@@ -350,7 +350,7 @@ const shortcutObserver = new IntersectionObserver((entries) => {
   }
   shortcuts.hidden = visibleSections.size > 0;
 });
-document.querySelectorAll(".hero, #contact, footer").forEach((el) => shortcutObserver.observe(el));
+document.querySelectorAll("#contact, footer").forEach((el) => shortcutObserver.observe(el));
 
 // Only configure with the public ID from Rod Solutions' Trustindex loader.
 // Keep third-party code isolated from the estimate form and its attachments.
@@ -370,8 +370,6 @@ function previewTrustindex(host) {
   function ready(event) {
     if (event.source !== frame.contentWindow || event.data !== "reviews-rendered") return;
     host.hidden = false;
-    select(".highlights a[href='#reviews'] strong").textContent = "↗";
-    select(".highlights a[href='#reviews']").lastChild.textContent = "Google reviews";
     select(".reviews-grid").hidden = true;
     select(".review-controls").hidden = true;
     select(".review-intro").textContent = "Google reviews via Trustindex";

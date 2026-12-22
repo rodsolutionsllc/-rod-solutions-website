@@ -68,6 +68,10 @@ with sync_playwright() as pw:
         p.evaluate('document.fonts.ready')
         assert w == p.evaluate('document.documentElement.scrollWidth')
         assert p.locator('header .header-cta').is_visible() == (w > 1150)
+        assert p.locator('.quick-contact a:visible').count() == 2
+        assert p.locator('.quick-contact a').first.get_attribute('href') == '#contact'
+        assert p.locator('.quick-contact a').last.get_attribute('href') == 'https://wa.me/12405135838'
+        assert p.locator('.highlights strong').all_text_contents() == ['1,000+', '50+', '6+', '1,000+']
         assert p.locator('.review-card').count() == 3
         shown = p.locator('.review-card:visible')
         assert shown.count() == (3 if w >= 960 else 1)
