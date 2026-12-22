@@ -26,7 +26,7 @@ with sync_playwright() as pw:
             return r.fulfill(status=500 if len(sent) == 1 else 200, headers={'Access-Control-Allow-Origin': '*'}, json={'success': True})
         r.abort()
     p.route('**/*', route)
-    for area in ('service-areas', 'service-areas/baltimore'):
+    for area in ('service-areas', 'service-areas/baltimore', 'service-areas/washington-dc'):
         p.goto(f'https://local.test/{area}/')
         p.add_script_tag(path=os.environ['AXE_PATH'])
         for width in (320, 390, 1440):
