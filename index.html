@@ -189,51 +189,32 @@
           </div>
         </div>
       </section>
-      <div class="band">
+      <div class="highlights">
         <div class="wrap">
-          <a href="#about"
-            ><svg
-              aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM8 12l3 3 5-6" /></svg
-            >Licensed & Insured</a
-          ><a href="#about"
-            ><svg
-              aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 2h14v20H5ZM9 7h6M9 11h6M9 16l2 2 4-4" /></svg
-            >MD & DC Asbestos Licenses</a
-          ><a href="#reviews"
-            ><svg
-              aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" /></svg
-            >Google Reviews</a
-          >
+          <a href="#services">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </svg>
+            <strong>4</strong>Core services
+          </a>
+          <a href="#about">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM8 12l3 3 5-6" />
+            </svg>
+            <strong>2</strong>Asbestos licenses · MD & DC
+          </a>
+          <a href="#about">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M5 2h14v20H5ZM9 7h6M9 11h6M9 16l2 2 4-4" />
+            </svg>
+            <strong>$2M</strong>Aggregate liability coverage
+          </a>
+          <a href="#reviews">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" />
+            </svg>
+            <strong>3</strong>Featured Google reviews
+          </a>
         </div>
       </div>
       <section class="wrap" id="services">
@@ -367,6 +348,34 @@
           </article>
         </div>
       </section>
+      <section id="planner" aria-labelledby="plan-title">
+        <div class="wrap split">
+          <div>
+            <div class="tag">Homeowner guide</div>
+            <h2 id="plan-title">Planning a renovation?</h2>
+            <p>You can’t identify asbestos by sight. Leave suspect materials undisturbed and consult a qualified professional before work begins.</p>
+            <a href="#faq">Explore common questions ↓</a>
+          </div>
+          <div>
+            <h3>Where are you in the process?</h3>
+            <details>
+              <summary>I’m unsure about a material</summary>
+              <p>Note the age of the property, the room and what you plan to change. Ask about testing before lifting tile, scraping ceilings or opening walls.</p>
+              <a href="#contact" data-service="Asbestos Testing">Ask about testing coordination →</a>
+            </details>
+            <details>
+              <summary>I have a lab report</summary>
+              <p>Share the report and identify which rooms the renovation will affect. A professional can check whether the samples cover your planned work and discuss options.</p>
+              <a href="#contact" data-service="Asbestos Abatement">Discuss the report →</a>
+            </details>
+            <details>
+              <summary>I need demolition and repairs</summary>
+              <p>Describe what stays, what comes out and the finish you want. We can discuss material assessments, removal and rebuilding together.</p>
+              <a href="#contact" data-service="General Contracting">Plan removal and restoration →</a>
+            </details>
+          </div>
+        </div>
+      </section>
       <section id="projects">
         <div class="wrap">
           <div class="tag">02 &nbsp; / &nbsp; Project gallery</div>
@@ -455,7 +464,8 @@
       <section class="wrap" id="reviews" aria-labelledby="review-title">
         <div class="tag">03 &nbsp; / &nbsp; Google reviews</div>
         <h2 id="review-title">What Our Customers Say</h2>
-        <p class="review-intro">Real experiences. Real projects. Real feedback.</p>
+        <p class="review-intro">Selected Google reviews from customers who worked with Rod Solutions.</p>
+        <div id="trustindex" data-widget="" hidden></div>
         <div class="review-controls" hidden>
           <button type="button" id="review-play">Pause</button>
           <button type="button" id="review-prev" aria-label="Previous review">←</button>
@@ -543,6 +553,7 @@
             <li><strong>Share your plans</strong>Tell us where the work is and what you want to change.</li>
             <li><strong>Review the materials</strong>Send an existing report or ask us to coordinate testing.</li>
             <li><strong>Define the scope</strong>Discuss access, containment, removal and any repairs you want included.</li>
+            <li><strong>Plan the finish</strong>Choose which surfaces to restore and what the space should look like after removal.</li>
           </ol>
           <a href="#contact">Ask about your project →</a>
         </div>
@@ -587,6 +598,10 @@
           </details>
         </div>
       </section>
+      <div class="quick-contact" hidden>
+        <a href="#contact">Get an estimate</a>
+        <a href="sms:+12405135838">Text us</a>
+      </div>
       <section id="contact">
         <div class="wrap split">
           <div>

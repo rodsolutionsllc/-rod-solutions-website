@@ -339,3 +339,54 @@ function setupReviews() {
   show(0);
 }
 setupReviews();
+
+// Keep the mobile shortcut clear of the hero and estimate form.
+const shortcuts = select(".quick-contact");
+const visibleSections = new Set();
+const shortcutObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleSections.add(entry.target);
+    else visibleSections.delete(entry.target);
+  }
+  shortcuts.hidden = visibleSections.size > 0;
+});
+document.querySelectorAll(".hero, #contact, footer").forEach((el) => shortcutObserver.observe(el));
+
+// Only configure with the public ID from Rod Solutions' Trustindex loader.
+// Keep third-party code isolated from the estimate form and its attachments.
+function previewTrustindex(host) {
+  const id = host.dataset.widget;
+  if (!/^[a-zA-Z0-9_-]{10,100}$/.test(id)) return;
+  const frame = document.createElement("iframe");
+  frame.title = "Google reviews via Trustindex";
+  frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
+  frame.referrerPolicy = "no-referrer";
+  const timeout = setTimeout(cleanup, 12000);
+  function cleanup() {
+    clearTimeout(timeout);
+    window.removeEventListener("message", ready);
+    if (host.hidden) frame.remove();
+  }
+  function ready(event) {
+    if (event.source !== frame.contentWindow || event.data !== "reviews-rendered") return;
+    host.hidden = false;
+    select(".highlights a[href='#reviews'] strong").textContent = "↗";
+    select(".highlights a[href='#reviews']").lastChild.textContent = "Google reviews";
+    select(".reviews-grid").hidden = true;
+    select(".review-controls").hidden = true;
+    select(".review-intro").textContent = "Google reviews via Trustindex";
+    cleanup();
+  }
+  window.addEventListener("message", ready);
+  frame.srcdoc = `<!doctype html><html lang="en"><meta name="referrer" content="no-referrer">
+    <body><script>
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('.ti-review-item .ti-review-content')?.textContent.trim()) return;
+        observer.disconnect();
+        parent.postMessage("reviews-rendered", "*");
+      });
+      observer.observe(document.body, {childList:true, subtree:true, characterData:true});
+    </script><script async src="https://cdn.trustindex.io/loader.js?${id}"></script></body></html>`;
+  host.append(frame);
+}
+previewTrustindex(select("#trustindex"));

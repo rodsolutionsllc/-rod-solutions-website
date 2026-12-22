@@ -112,6 +112,13 @@ with sync_playwright() as pw:
     p.emulate_media(reduced_motion='reduce')
     p.wait_for_selector('#review-play:text("Play")')
     p.emulate_media(reduced_motion='no-preference')
+    assert p.locator(".highlights a").count() == 4
+    for item, service in zip(p.locator("#planner details").all(), ["Asbestos Testing", "Asbestos Abatement", "General Contracting"]):
+        item.locator("summary").click()
+        p.wait_for_selector(".quick-contact:visible")
+        item.locator("a").click()
+        assert p.input_value("select") == service
+        p.wait_for_selector(".quick-contact", state="hidden")
     for item in p.locator('#faq details').all():
         item.locator('summary').click()
         assert item.locator('p').is_visible()
@@ -187,3 +194,25 @@ with sync_playwright() as pw:
     assert len(sent) == 2 and all((all((x in body for x in [b'one.pdf', b'two.jpg', b'Test Name', b'test@example.com', b'General Contracting', b'Attachments[]'])) for body in sent))
     assert not errors, errors
     print('Passed controls, links, validation, multipart submission, error, retry, success')
+    assert not p.locator('#trustindex iframe').count()
+    for offline in (True, False):
+        p.goto('https://local.test/')
+        p.evaluate("""offline => {
+          const host = document.querySelector('#trustindex');
+          host.dataset.widget = 'testWidgetOnly';
+          const append = host.append.bind(host);
+          host.append = frame => {
+            const mock = offline ? '' : '<div class="ti-review-item"><div class="ti-review-content">Test</div></div>';
+            frame.srcdoc = frame.srcdoc.split('<script async')[0] + mock;
+            append(frame);
+          };
+          previewTrustindex(host);
+        }""", offline)
+        if offline:
+            p.locator('#trustindex iframe').wait_for(state='detached', timeout=15000)
+            assert p.locator('.reviews-grid').is_visible()
+        else:
+            p.wait_for_selector('#trustindex iframe')
+            assert p.locator('.reviews-grid').is_hidden()
+    assert not errors, errors
+    print("Simulated widget and offline fallback passed")
