@@ -273,7 +273,7 @@ function setupReviews() {
     clearTimeout(timer);
     play.textContent = playing ? "Pause" : "Play";
     position.setAttribute("aria-live", playing ? "off" : "polite");
-    if (playing && visible && !hovered && !document.hidden)
+    if (playing && visible && !start && !hovered && !document.hidden)
       timer = setTimeout(() => show(1), 11000);
   }
   function show(step, manual = false) {
@@ -294,15 +294,23 @@ function setupReviews() {
   grid.onmouseleave = () => { hovered = false; schedule(); };
   grid.addEventListener("touchstart", e => {
     start = e.touches.length === 1 ? e.touches[0] : null;
-    pause();
+    schedule();
   }, { passive: true });
+  grid.addEventListener("touchcancel", () => {
+    start = null;
+    schedule();
+  });
   grid.addEventListener("touchend", e => {
     if (!start) return;
     const end = e.changedTouches[0];
     const dx = end.clientX - start.clientX;
-    if (Math.abs(dx) > Math.max(40, Math.abs(end.clientY - start.clientY)))
-      show(dx < 0 ? 1 : -1, true);
+    const dy = end.clientY - start.clientY;
     start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      show(dx < 0 ? 1 : -1, true);
+    } else {
+      schedule();
+    }
   });
   reduced.addEventListener("change", pause);
   document.addEventListener("visibilitychange", schedule);

@@ -80,6 +80,18 @@ with sync_playwright() as pw:
     assert p.locator('a[href="tel:+12405135838"]').count() == 3
     assert p.locator('a[href="mailto:rodsolutionsllc@gmail.com"]').count() == 1
     assert p.evaluate('Array.from(document.links).every(a=>!a.hash||document.querySelector(a.hash))')
+    # Vertical scrolling and cancelled gestures should preserve autoplay.
+    for finish in ('touchend', 'touchcancel'):
+        p.locator('.reviews-grid').evaluate("""(el, finish) => {
+          for (const [type, y] of [['touchstart', 200], [finish, 60]]) {
+            const t = new Touch({identifier: 1, target: el, clientX: 110, clientY: y});
+            el.dispatchEvent(new TouchEvent(type, {
+              touches: type === 'touchstart' ? [t] : [], changedTouches: [t]
+            }));
+          }
+        }""", finish)
+        assert p.inner_text('#review-play') == 'Pause'
+        assert p.inner_text('#review-position') == '1 / 3'
     p.locator('#review-next').click()
     assert p.inner_text('#review-position') == '2 / 3'
     assert p.inner_text('#review-play') == 'Play'
