@@ -92,7 +92,7 @@ with sync_playwright() as pw:
             assert link.bounding_box()['height'] >= 44
         if w in (1440, 390):
             assert not p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])')
-    assert p.locator('a[href="tel:+12405135838"]').count() == 3
+    assert p.locator('a[href="tel:+12405135838"]').count() == 4
     assert p.locator('a[href="mailto:rodsolutionsllc@gmail.com"]').count() == 1
     assert p.evaluate('Array.from(document.links).every(a=>!a.hash||document.querySelector(a.hash))')
     # Vertical scrolling and cancelled gestures should preserve autoplay.
@@ -198,6 +198,11 @@ with sync_playwright() as pw:
     assert p.locator('#failed a[href="tel:+12405135838"]').is_visible()
     p.click('[type=submit]')
     p.wait_for_selector('#thanks')
+    assert p.inner_text('#thanks-title') == 'Thank you, Test Name!'
+    assert 'general contracting' in p.inner_text('#thanks-service')
+    assert p.get_attribute('#thanks a[href^="https"]', 'href') == 'https://wa.me/12405135838'
+    assert p.evaluate('document.activeElement.id') == 'thanks'
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert len(sent) == 2 and all((all((x in body for x in [b'one.pdf', b'two.jpg', b'Test Name', b'test@example.com', b'General Contracting', b'Attachments[]'])) for body in sent))
     assert not errors, errors
     print('Passed controls, links, validation, multipart submission, error, retry, success')

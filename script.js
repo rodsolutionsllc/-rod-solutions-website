@@ -227,18 +227,27 @@ form.addEventListener("submit", async (event) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 60000);
   try {
+    const data = new FormData(form);
     const response = await fetch(form.action, {
       method: form.method,
       headers: { Accept: "application/json" },
-      body: new FormData(form),
+      body: data,
       signal: controller.signal,
     });
     if (!response.ok || (await response.json()).success !== true)
       throw new Error("Unconfirmed submission");
+    const name = String(data.get("Name") || "").trim();
+    const service = data.get("Service");
+    select("#thanks-name").textContent = name ? ", " + name : "";
+    select("#thanks-service").textContent =
+      !service || service === "Other / Not Sure" ? "" :
+      service === "Asbestos Testing" ? " for asbestos testing coordination" :
+      " for " + service.toLowerCase();
     form.reset();
     form.hidden = true;
     select("#thanks").hidden = false;
-    select("#thanks").focus();
+    select("#thanks").focus({ preventScroll: true });
+    select("#thanks").scrollIntoView({ block: "start", behavior: "instant" });
   } catch {
     select("#failed").hidden = false;
     select("#failed").focus();

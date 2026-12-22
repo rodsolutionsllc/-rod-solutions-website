@@ -1140,3 +1140,26 @@ html {scroll-padding-bottom:84px}
   .highlights svg {transition:transform .22s}
 }
 #trustindex iframe {display:block;width:100%;height:300px;background:#101518;border:0}
+
+#thanks {
+  background: #101a20;
+  border: 1px solid #ffffff38;
+  border-top: 4px solid var(--yellow);
+  border-radius: 5px;
+  padding: clamp(18px,3vw,40px);
+  margin: 0;
+  scroll-margin-top: 110px;
+  overflow-wrap: anywhere;
+}
+.confirmation-brand {display:flex;align-items:center;justify-content:space-between}
+.confirmation-brand img {object-fit:contain;max-width:65%}
+#thanks h3 {font-size:clamp(28px,3vw,42px);line-height:1.1}
+#thanks p {font-size:16px;margin:16px 0}
+#thanks strong {display:inline-block;margin-top:8px;color:var(--yellow)}
+#thanks h4 {border-top:1px solid #ffffff38;padding-top:18px;margin:20px 0 12px}
+.confirmation-actions {display:flex;flex-wrap:wrap;gap:10px}
+.confirmation-actions a {flex:1 1 190px;font-size:14px;padding:12px;justify-content:center}
+@media (prefers-reduced-motion:no-preference) {
+  .confirmation-brand path {stroke-dasharray:1;animation:confirm-check .5s ease-out both}
+}
+@keyframes confirm-check {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}

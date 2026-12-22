@@ -679,8 +679,23 @@
                 Send Estimate Request
               </button>
             </form>
-            <div id="thanks" role="status" hidden tabindex="-1">
-              Thank you. Your estimate request was sent.
+            <div id="thanks" hidden tabindex="-1" role="region" aria-labelledby="thanks-title">
+              <div class="confirmation-brand">
+                <img src="assets/images/brand.webp" width="144" height="64" alt="Rod Solutions LLC" />
+                <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48">
+                  <circle cx="24" cy="24" r="23" fill="var(--yellow)" />
+                  <path d="M13 24l7 7 15-15" pathLength="1" fill="none" stroke="#101518" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 id="thanks-title">Thank you<span id="thanks-name"></span>!</h3>
+              <p>Your estimate request<span id="thanks-service"></span> has been successfully submitted.</p>
+              <p>Our team will review your project details and contact you to discuss the next steps.</p>
+              <p>We appreciate your trust and look forward to working with you.<br /><strong>The Rod Solutions Team</strong></p>
+              <h4>Need immediate assistance?</h4>
+              <div class="confirmation-actions">
+                <a class="btn" href="tel:+12405135838">Call (240) 513-5838</a>
+                <a class="btn outline" href="https://wa.me/12405135838" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+              </div>
             </div>
             <div id="failed" role="alert" hidden tabindex="-1">
               We couldn’t confirm delivery. Your entries are still here. Try
