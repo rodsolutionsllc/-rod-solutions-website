@@ -52,6 +52,7 @@ with sync_playwright() as pw:
             assert p.evaluate('document.documentElement.scrollWidth') == width
             violations = p.evaluate('async () => (await axe.run()).violations.map(v => v.id)')
             assert not violations, (slug, width, violations)
+        assert p.get_attribute('header .header-cta', 'href') == f'/?service={slug}#contact'
         for selector in ('a.btn', 'footer a[href$="#contact"]'):
             if selector.startswith('footer'):
                 p.goto(f'https://local.test/services/{slug}/')
@@ -66,6 +67,7 @@ with sync_playwright() as pw:
         p.set_viewport_size({'width': w, 'height': 900})
         p.evaluate('document.fonts.ready')
         assert w == p.evaluate('document.documentElement.scrollWidth')
+        assert p.locator('header .header-cta').is_visible() == (w > 1150)
         assert p.locator('.review-card').count() == 3
         assert p.locator('.review-actions a').count() == 2
         for link, url in zip(p.locator('.review-actions a').all(), [

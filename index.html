@@ -27,7 +27,7 @@
     />
     <link
       rel="preload"
-      href="assets/fonts/barlow-condensed-latin-700-normal.woff2"
+      href="assets/fonts/manrope-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -77,9 +77,9 @@
           Menu ☰
         </button>
         <nav id="nav">
-          <a href="#home">Home</a><a href="#services">Services</a
+          <a href="#services">Services</a
           ><a href="#projects">Projects</a><a href="#reviews">Reviews</a
-          ><a href="#about">About</a><a href="#contact">Contact</a>
+          ><a href="#about">About</a><a href="/service-areas/">Service areas</a>
         </nav>
         <a
           class="phone"
@@ -102,6 +102,7 @@
           </svg>
           (240) 513-5838</a
         >
+        <a class="btn header-cta" href="#contact">Get an estimate →</a>
       </div>
     </header>
     <main>
@@ -122,14 +123,13 @@
         />
         <div class="wrap">
           <div class="tag">Maryland & Washington, D.C.</div>
-          <h1>Asbestos Abatement<br /><em>& Demolition</em></h1>
+          <h1>Asbestos<br />abatement<br /><em>&amp; demolition</em></h1>
           <p>
-            Safe, precise removal and general contracting for homes, businesses
-            and institutions.
+            From containment and removal to the final repairs, one team handles your home or commercial project.
           </p>
           <div class="actions">
             <a class="btn" href="#contact"
-              >Request an Estimate
+              >Request an estimate
               <svg
                 aria-hidden="true"
                 width="24"
@@ -142,7 +142,7 @@
                 stroke-linejoin="round"
               >
                 <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-            ><a class="btn outline" href="#projects">View Our Work</a>
+            ><a class="btn outline" href="#projects">View projects</a>
           </div>
           <div class="controls row">
             <div class="actions">
@@ -174,7 +174,7 @@
                 >
                   <path d="M3 12h18m-7-7 7 7-7 7" />
                 </svg></button
-              ><button id="rotate" aria-label="Play featured projects">▶</button
+              ><button id="rotate" aria-label="Play featured projects">▶︎</button
               ><b id="count">01</b>
               <div class="track"></div>
               <span id="total">05</span>
@@ -231,8 +231,9 @@
         </div>
       </div>
       <section class="wrap" id="services">
-        <div class="tag">What we do</div>
+        <div class="tag">01 &nbsp; / &nbsp; Expertise</div>
         <h2>Our services</h2>
+        <a class="area-link" href="/service-areas/">Explore service areas ↗︎</a>
         <div class="cards">
           <article>
             <svg
@@ -248,7 +249,7 @@
             >
               <path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM8 12l3 3 5-6" />
             </svg>
-            <h3><a href="/services/asbestos-abatement/">Asbestos Abatement ↗</a></h3>
+            <h3><a href="/services/asbestos-abatement/">Asbestos Abatement ↗︎</a></h3>
             <p>
               Containment, removal and disposal of asbestos-containing
               materials.
@@ -281,7 +282,7 @@
                 d="M3 19 14 8l3 3L6 22ZM10 5l3-3 9 9-3 3ZM5 5l2 2M2 10h3M10 16l2 5"
               />
             </svg>
-            <h3><a href="/services/demolition/">Demolition ↗</a></h3>
+            <h3><a href="/services/demolition/">Demolition ↗︎</a></h3>
             <p>
               Selective interior demolition for renovation and restoration
               projects.
@@ -312,7 +313,7 @@
             >
               <path d="M8 2h8m-6 0v8L3 20q0 2 2 2h14q2 0 2-2l-7-10V2M7 15h10" />
             </svg>
-            <h3><a href="/services/asbestos-testing/">Asbestos Testing ↗</a></h3>
+            <h3><a href="/services/asbestos-testing/">Asbestos Testing ↗︎</a></h3>
             <p>
               Help coordinating testing before renovation or after abatement.
             </p>
@@ -344,7 +345,7 @@
                 d="M2 20h20M4 17v-2a8 8 0 0 1 6-8M20 17v-2a8 8 0 0 0-6-8M10 12V4h4v8M2 17h20"
               />
             </svg>
-            <h3><a href="/services/general-contracting/">General Contracting ↗</a></h3>
+            <h3><a href="/services/general-contracting/">General Contracting ↗︎</a></h3>
             <p>Repairs, flooring and finishes after removal or demolition.</p>
             <details>
               <summary>Service details</summary>
@@ -362,10 +363,10 @@
       </section>
       <section id="projects">
         <div class="wrap">
-          <div class="tag">Project gallery</div>
+          <div class="tag">02 &nbsp; / &nbsp; Project gallery</div>
           <div class="row gallery-header">
-            <h2>Our work</h2>
-            <button hidden id="start-gallery">▶ &nbsp; View slideshow</button>
+            <h2>On the job</h2>
+            <button hidden id="start-gallery">View slideshow →</button>
           </div>
           <div class="gallery">
             <a
@@ -418,11 +419,13 @@
               /><span>Hallway preparation</span></a
             >
           </div>
-          <h3 id="kitchen">Kitchen vinyl flooring installation</h3>
-          <p>
-            The existing asbestos floor tiles were encapsulated and left in
-            place beneath the new vinyl flooring.
-          </p>
+          <div class="case">
+            <div>
+              <div class="tag">Project spotlight</div>
+              <h3 id="kitchen">Kitchen vinyl flooring installation</h3>
+            </div>
+            <p>Here, the existing asbestos tiles stayed in place, encapsulated beneath new vinyl flooring. A professional assessment helps determine whether this approach fits your project.</p>
+          </div>
           <div class="pair">
             <a class="photo" href="assets/images/before-floor.webp"
               ><img
@@ -444,7 +447,7 @@
         </div>
       </section>
       <section class="wrap" id="reviews" aria-labelledby="review-title">
-        <div class="tag">Google reviews</div>
+        <div class="tag">03 &nbsp; / &nbsp; Google reviews</div>
         <h2 id="review-title">What our customers say</h2>
         <div class="review-controls" hidden>
           <button type="button" id="review-play">Pause</button>
@@ -486,17 +489,17 @@
         </div>
         <div class="review-actions">
           <a class="btn" href="https://g.page/r/CVUD9eb32dvbEAE" target="_blank" rel="noopener noreferrer">
-            Read reviews on Google <span aria-hidden="true">↗</span>
+            Read reviews on Google <span aria-hidden="true">↗︎</span>
           </a>
           <a class="btn outline" href="https://g.page/r/CVUD9eb32dvbEBU/review" target="_blank" rel="noopener noreferrer">
-            Write a Google review <span aria-hidden="true">↗</span>
+            Write a Google review <span aria-hidden="true">↗︎</span>
           </a>
         </div>
       </section>
       <section id="about">
         <div class="wrap split">
           <div>
-            <div class="tag">About Rod Solutions LLC</div>
+            <div class="tag">04 &nbsp; / &nbsp; Credentials</div>
             <h2>Licenses & insurance</h2>
             <p>
               Based in Hagerstown, we serve nearby Maryland communities, all of Baltimore City and Washington, D.C. We review your project scope, protect the work
@@ -527,8 +530,13 @@
       </section>
       <section id="faq" class="wrap split">
         <div>
-          <div class="tag">Project planning</div>
+          <div class="tag">05 &nbsp; / &nbsp; Project planning</div>
           <h2>Before work begins</h2>
+          <ol class="steps">
+            <li><strong>Share your plans</strong>Tell us where the work is and what you want to change.</li>
+            <li><strong>Review the materials</strong>Send an existing report or ask us to coordinate testing.</li>
+            <li><strong>Define the scope</strong>Discuss access, containment, removal and any repairs you want included.</li>
+          </ol>
           <a href="#contact">Ask about your project →</a>
         </div>
         <div>
@@ -579,9 +587,11 @@
             <h2>Request an estimate</h2>
             <p>
               Include your city or ZIP code, project size and timeline.
-              <a href="/service-areas/">Check our service area →</a>
-              Include photos or an existing asbestos report if available.
+              Attach photos or an existing asbestos report if available.
             </p>
+            <p><a href="/service-areas/">Check our service area →</a>
+            </p>
+            <div class="tag">Prefer to talk?</div>
             <address>
               <a href="tel:+12405135838">(240) 513-5838</a
               ><a href="mailto:rodsolutionsllc@gmail.com"
@@ -672,7 +682,7 @@
           height="74"
           alt="Rod Solutions LLC"
         /><small>© <span id="year"></span> Rod Solutions LLC</small
-        ><a href="#faq">FAQs</a><a href="#home">Back to top ↑</a>
+        ><a href="/service-areas/">Service areas</a><a href="#faq">FAQs</a><a href="#home">Back to top ↑</a>
       </div>
     </footer>
     <dialog aria-label="Project photo">
