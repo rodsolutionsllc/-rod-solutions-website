@@ -19,6 +19,9 @@ with sync_playwright() as pw:
                 file = file / 'index.html'
             assert file.is_relative_to(Path.cwd())
             if file.is_file():
+                if file.name == "index.html":
+                    html = file.read_text().replace('data-widget="40d0b418818633419b96ca17d7f"', 'data-widget=""')
+                    return r.fulfill(body=html, content_type="text/html")
                 return r.fulfill(path=file)
             errors.append(u)
         if u == 'https://usebasin.com/f/831cf9ec4fce':
@@ -207,7 +210,7 @@ with sync_playwright() as pw:
           const append = host.append.bind(host);
           host.append = frame => {
             const mock = offline ? '' : '<div class="ti-review-item"><div class="ti-review-content">Test</div></div>';
-            frame.srcdoc = frame.srcdoc.split('<script async')[0] + mock;
+            frame.srcdoc = frame.srcdoc.split('<script defer async')[0] + mock;
             append(frame);
           };
           previewTrustindex(host);

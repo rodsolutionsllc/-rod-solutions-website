@@ -1139,4 +1139,4 @@ html {scroll-padding-bottom:84px}
   .highlights a:hover svg {transform:translateY(-4px)}
   .highlights svg {transition:transform .22s}
 }
-#trustindex iframe {display:block;width:100%;height:480px;background:white;border:0}
+#trustindex iframe {display:block;width:100%;height:300px;background:#101518;border:0}

@@ -358,7 +358,7 @@ function previewTrustindex(host) {
   const id = host.dataset.widget;
   if (!/^[a-zA-Z0-9_-]{10,100}$/.test(id)) return;
   const frame = document.createElement("iframe");
-  frame.title = "Google reviews via Trustindex";
+  frame.title = "Reviews from Google, Angi and Thumbtack via Trustindex";
   frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
   frame.referrerPolicy = "no-referrer";
   const timeout = setTimeout(cleanup, 12000);
@@ -372,7 +372,7 @@ function previewTrustindex(host) {
     host.hidden = false;
     select(".reviews-grid").hidden = true;
     select(".review-controls").hidden = true;
-    select(".review-intro").textContent = "Google reviews via Trustindex";
+    select(".review-intro").textContent = "Reviews from Google, Angi and Thumbtack via Trustindex";
     cleanup();
   }
   window.addEventListener("message", ready);
@@ -384,7 +384,7 @@ function previewTrustindex(host) {
         parent.postMessage("reviews-rendered", "*");
       });
       observer.observe(document.body, {childList:true, subtree:true, characterData:true});
-    </script><script async src="https://cdn.trustindex.io/loader.js?${id}"></script></body></html>`;
+    </script><script defer async src="https://cdn.trustindex.io/loader.js?${id}"></script></body></html>`;
   host.append(frame);
 }
 previewTrustindex(select("#trustindex"));
