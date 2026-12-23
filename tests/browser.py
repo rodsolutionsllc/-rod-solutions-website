@@ -82,10 +82,11 @@ with sync_playwright() as pw:
             boxes = [card.bounding_box() for card in shown.all()]
             assert len({b['x'] for b in boxes}) == 3
             assert len({b['y'] for b in boxes}) == 1
-        assert p.locator('.review-actions a').count() == 2
+        assert p.locator('.review-actions a').count() == 3
         for link, url in zip(p.locator('.review-actions a').all(), [
             'https://g.page/r/CVUD9eb32dvbEAE',
-            'https://g.page/r/CVUD9eb32dvbEBU/review'
+            'https://g.page/r/CVUD9eb32dvbEBU/review',
+            'https://public.trustindex.io/reviews/rodsolutionsllc.com/lang/en'
         ]):
             assert link.is_visible() and link.get_attribute('href') == url
             assert link.get_attribute('target') == '_blank'
