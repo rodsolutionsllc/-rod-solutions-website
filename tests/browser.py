@@ -49,9 +49,16 @@ with sync_playwright() as pw:
         p.add_script_tag(path=os.environ['AXE_PATH'])
         assert p.locator('header a[href="tel:+12405135838"]').is_visible()
         assert p.locator('img.service-image').evaluate('img => img.naturalWidth > 0')
+        coverage = p.locator('main p').filter(has=p.locator('a[href="/service-areas/"]'))
+        assert coverage.count() == 1, slug
+        text = " ".join(coverage.inner_text().split())
+        assert 'all of Baltimore City and Washington, D.C.' in text, slug
+        assert '80-minute drive of Hagerstown without traffic' in text, slug
         for width in (320, 1440):
             p.set_viewport_size({'width': width, 'height': 850})
             p.evaluate('document.fonts.ready')
+            assert coverage.is_visible(), (slug, width)
+            assert coverage.locator('a[href="/service-areas/"]').is_visible(), (slug, width)
             assert p.evaluate('document.documentElement.scrollWidth') == width
             violations = p.evaluate('async () => (await axe.run()).violations.map(v => v.id)')
             assert not violations, (slug, width, violations)
