@@ -17,7 +17,8 @@ document.addEventListener("keydown", (event) => {
 });
 document.querySelectorAll("[data-service]").forEach(
   (link) =>
-    (link.onclick = () => {
+    (link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       select("[name=Service]").value = link.dataset.service;
     }),
 );
